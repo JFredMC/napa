@@ -288,7 +288,10 @@ test.describe('SEO: HTML prerenderizado', () => {
     expect(robots).toMatch(/Sitemap: https?:\/\/.+\/sitemap\.xml/);
     const missing = await request.get('lista');
     expect(missing.status()).toBe(404);
-    expect(await missing.text()).toContain('<app-root');
+    const missingHtml = await missing.text();
+    expect(missingHtml).toContain('<app-root');
+    expect(missingHtml).toContain('https://static.cloudflareinsights.com/beacon.min.js');
+    expect(missingHtml).toContain('190d57382ec644a5aca99dec058db932');
   });
 });
 
@@ -320,6 +323,8 @@ test('SEO: /precio/arroz prerenderizada con título, canónica, FAQ y enlaces de
 }) => {
   const html = await (await request.get('precio/arroz')).text();
   expect(html).toContain('<title>Precio de arroz hoy en Colombia | Ñapa</title>');
+  expect(html).toContain('https://static.cloudflareinsights.com/beacon.min.js');
+  expect(html).toContain('190d57382ec644a5aca99dec058db932');
   expect(html).toMatch(/rel="canonical" href="[^"]*\/precio\/arroz"/);
   expect(html).toContain('"FAQPage"');
   await page.goto('precio/arroz');

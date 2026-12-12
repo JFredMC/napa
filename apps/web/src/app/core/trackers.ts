@@ -18,7 +18,9 @@ declare global {
 
 /**
  * Carga los scripts de terceros solo con configuración y consentimiento:
- * - Analítica sin cookies: GoatCounter (cuenta páginas en la SPA) o Cloudflare Web Analytics.
+ * - Analítica sin cookies: GoatCounter (cuenta páginas en la SPA). Cloudflare Web Analytics
+ *   va en index.html y cuenta todas las páginas; aquí solo se inyecta si ese snippet no está,
+ *   porque Cloudflare admite un solo beacon por página.
  * - Google AdSense; si no se aceptan anuncios personalizados, pide anuncios no personalizados.
  */
 @Injectable({ providedIn: 'root' })
@@ -60,7 +62,10 @@ export class Trackers {
         'data-goatcounter-settings': '{"allow_local":false}',
       });
     }
-    if (cloudflareToken) {
+    // El snippet de index.html ya está en cada página publicada. Un segundo beacon
+    // no cuenta (Cloudflare usa solo uno) y duplicaría la visita.
+    const beaconPresent = !!this.doc.querySelector('script[data-cf-beacon]');
+    if (cloudflareToken && !beaconPresent) {
       this.script('https://static.cloudflareinsights.com/beacon.min.js', {
         'data-cf-beacon': JSON.stringify({ token: cloudflareToken, spa: true }),
       });
