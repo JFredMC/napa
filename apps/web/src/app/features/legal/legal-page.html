@@ -41,8 +41,9 @@
           (tienda, tipo de enlace y si era de afiliado). Sin cookies, sin IP y sin identificadores.
         </li>
         <li>
-          <strong>Estadísticas</strong> (si las autorizas): páginas vistas agregadas, sin cookies,
-          con GoatCounter o Cloudflare Web Analytics.
+          <strong>Estadísticas</strong>: Ñapa usa Cloudflare Web Analytics, que no usa cookies ni
+          recoge datos personales. Otras estadísticas sin cookies (GoatCounter) solo se cargan si
+          las autorizas.
         </li>
         <li>
           <strong>Publicidad</strong> (si la autorizas): Google AdSense puede usar cookies e
@@ -81,16 +82,17 @@
             preferencias de privacidad</button
           >.
         } @else {
-          (hoy no hay estadísticas ni anuncios activos, así que no hay nada que autorizar).
+          (hoy no hay anuncios ni estadísticas opcionales, así que no hay nada que autorizar).
         }
       </p>
 
       <h2>5. Autorización y transferencias</h2>
       <p>
-        Las estadísticas y los anuncios solo se activan con tu autorización previa, expresa e
-        informada, que guardamos en tu navegador con su fecha. El sitio se publica en GitHub Pages y
-        el servidor corre en Render, ambos con infraestructura en Estados Unidos; las fuentes de
-        texto se cargan desde Google Fonts.
+        Los anuncios y las estadísticas opcionales solo se activan con tu autorización previa,
+        expresa e informada, que guardamos en tu navegador con su fecha. Cloudflare Web Analytics,
+        que no usa cookies ni recoge datos personales, cuenta visitas en todas las páginas. El sitio
+        se publica en GitHub Pages y el servidor corre en Render, ambos con infraestructura en
+        Estados Unidos; las fuentes de texto se cargan desde Google Fonts.
       </p>
 
       <h2>6. Menores de edad</h2>
@@ -225,8 +227,14 @@
               <td>Siempre (necesario); nunca sale de tu navegador</td>
             </tr>
             <tr>
-              <td>Estadísticas sin cookies</td>
-              <td>GoatCounter o Cloudflare Web Analytics</td>
+              <td>Cloudflare Web Analytics</td>
+              <td>Cloudflare</td>
+              <td>Contar visitas de forma agregada, sin cookies ni datos personales</td>
+              <td>Siempre</td>
+            </tr>
+            <tr>
+              <td>Otras estadísticas sin cookies</td>
+              <td>GoatCounter</td>
               <td>Contar páginas vistas de forma agregada</td>
               <td>Solo si lo autorizas</td>
             </tr>
@@ -247,7 +255,7 @@
             abrir preferencias de privacidad</button
           >.
         } @else {
-          Hoy no hay estadísticas ni anuncios activos.
+          Hoy no hay anuncios ni estadísticas opcionales activas.
         }
         También puedes borrar el almacenamiento local desde la configuración de tu navegador.
       </p>
